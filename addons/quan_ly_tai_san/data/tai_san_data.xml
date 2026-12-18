@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="loai_laptop" model="loai_tai_san">
+        <field name="ma_loai">LAP</field>
+        <field name="ten_loai">Máy tính xách tay</field>
+    </record>
+
+    <record id="loai_may_chieu" model="loai_tai_san">
+        <field name="ma_loai">PRO</field>
+        <field name="ten_loai">Máy chiếu</field>
+    </record>
+
+    <record id="loai_am_thanh" model="loai_tai_san">
+        <field name="ma_loai">AUD</field>
+        <field name="ten_loai">Thiết bị âm thanh</field>
+    </record>
+
+    <record id="tai_san_01" model="tai_san">
+        <field name="ma_tai_san">TS001</field>
+        <field name="ten_tai_san">MacBook Air M4</field>
+        <field name="loai_tai_san_id" ref="loai_laptop"/>
+        <field name="thuong_hieu">Apple</field>
+        <field name="nguyen_gia">26990000</field>
+        <field name="vi_tri">Phòng CNTT</field>
+    </record>
+
+    <record id="tai_san_02" model="tai_san">
+        <field name="ma_tai_san">TS002</field>
+        <field name="ten_tai_san">Epson EB-X51</field>
+        <field name="loai_tai_san_id" ref="loai_may_chieu"/>
+        <field name="thuong_hieu">Epson</field>
+        <field name="nguyen_gia">12500000</field>
+        <field name="vi_tri">Kho thiết bị</field>
+    </record>
+
+    <record id="tai_san_03" model="tai_san">
+        <field name="ma_tai_san">TS003</field>
+        <field name="ten_tai_san">Micro không dây</field>
+        <field name="loai_tai_san_id" ref="loai_am_thanh"/>
+        <field name="thuong_hieu">Shure</field>
+        <field name="nguyen_gia">3500000</field>
+        <field name="vi_tri">Kho thiết bị</field>
+    </record>
+
+</odoo>

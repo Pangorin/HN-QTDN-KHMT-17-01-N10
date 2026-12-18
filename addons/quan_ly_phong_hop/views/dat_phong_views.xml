@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Danh sách lịch đặt -->
+    <record id="view_dat_phong_list" model="ir.ui.view">
+        <field name="name">dat.phong.list</field>
+        <field name="model">dat_phong</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="tieu_de"/>
+                <field name="phong_hop_id"/>
+                <field name="nguoi_to_chuc_id"/>
+                <field name="so_nguoi"/>
+                <field name="tao_boi_ai"/>
+                <field name="thoi_gian_bat_dau"/>
+                <field name="thoi_gian_ket_thuc"/>
+                <field name="thoi_luong" widget="float_time"/>
+
+                <field name="trang_thai" widget="badge"
+                    decoration-muted="trang_thai == 'nhap'"
+                    decoration-warning="trang_thai == 'cho_duyet'"
+                    decoration-success="trang_thai == 'da_duyet'"
+                    decoration-info="trang_thai == 'hoan_thanh'"
+                    decoration-danger="trang_thai == 'huy'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form đặt phòng -->
+    <record id="view_dat_phong_form" model="ir.ui.view">
+        <field name="name">dat.phong.form</field>
+        <field name="model">dat_phong</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_gui_duyet"
+                            string="Gửi duyệt"
+                            type="object"
+                            class="btn-primary"
+                            groups="base.group_system"
+                            invisible="trang_thai != 'nhap'"/>
+
+                    <button name="action_phe_duyet"
+                            string="Phê duyệt"
+                            type="object"
+                            class="btn-primary"
+                            groups="base.group_system"
+                            invisible="trang_thai != 'cho_duyet'"/>
+
+                    <button name="action_hoan_thanh"
+                            string="Hoàn thành"
+                            type="object"
+                            class="btn-primary"
+                            groups="base.group_system"
+                            invisible="trang_thai != 'da_duyet'"/>
+
+                    <button name="action_huy"
+                            string="Hủy lịch"
+                            type="object"
+                            groups="base.group_system"
+                            confirm="Bạn có chắc muốn hủy lịch họp?"
+                            invisible="trang_thai in ['huy','hoan_thanh']"/>
+
+                    <field name="trang_thai"
+                           widget="statusbar"
+                           statusbar_visible="nhap,cho_duyet,da_duyet,hoan_thanh"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="tieu_de"
+                                   placeholder="Tiêu đề cuộc họp..."
+                                   readonly="trang_thai != 'nhap'"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Thông tin cuộc họp">
+                            <field name="phong_hop_id"
+                                   readonly="trang_thai != 'nhap'"/>
+                            <field name="nguoi_to_chuc_id"
+                                   readonly="trang_thai != 'nhap'"/>
+                            <field name="so_nguoi_du_kien"
+                                readonly="trang_thai != 'nhap'"/>
+
+                            <field name="so_nguoi" readonly="1"/>
+
+                            <field name="tao_boi_ai"
+                                widget="boolean_toggle"
+                                readonly="1"/>
+                        </group>
+
+                        <group string="Thời gian">
+                            <field name="thoi_gian_bat_dau"
+                                   readonly="trang_thai != 'nhap'"/>
+                            <field name="thoi_gian_ket_thuc"
+                                   readonly="trang_thai != 'nhap'"/>
+                            <field name="thoi_luong"
+                                   widget="float_time"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Người tham dự">
+                            <field name="nguoi_tham_du_ids"
+                                   widget="many2many_tags"
+                                   readonly="trang_thai != 'nhap'"/>
+                        </page>
+
+                        <page string="Thiết bị mượn thêm">
+                            <field name="tai_san_ids"
+                                   widget="many2many_tags"
+                                   readonly="trang_thai != 'nhap'"/>
+                        </page>
+
+                        <page string="Nội dung cuộc họp">
+                            <field name="noi_dung"
+                                   readonly="trang_thai != 'nhap'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Lịch trực quan -->
+    <record id="view_dat_phong_calendar" model="ir.ui.view">
+        <field name="name">dat.phong.calendar</field>
+        <field name="model">dat_phong</field>
+        <field name="arch" type="xml">
+            <calendar string="Lịch phòng họp"
+                      date_start="thoi_gian_bat_dau"
+                      date_stop="thoi_gian_ket_thuc"
+                      color="phong_hop_id"
+                      mode="week"
+                      quick_create="0">
+                <field name="tieu_de"/>
+                <field name="phong_hop_id"/>
+                <field name="nguoi_to_chuc_id"/>
+                <field name="so_nguoi"/>
+                <field name="trang_thai"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Biểu đồ -->
+    <record id="view_dat_phong_graph" model="ir.ui.view">
+        <field name="name">dat.phong.graph</field>
+        <field name="model">dat_phong</field>
+        <field name="arch" type="xml">
+            <graph string="Thời lượng đặt phòng" type="bar">
+                <field name="phong_hop_id"/>
+                <field name="thoi_luong" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_dat_phong" model="ir.actions.act_window">
+        <field name="name">Đặt phòng họp</field>
+        <field name="res_model">dat_phong</field>
+        <field name="view_mode">calendar,list,form,graph,pivot</field>
+        <field name="domain">[('trang_thai','!=','huy')]</field>
+    </record>
+
+    <record id="action_cho_duyet" model="ir.actions.act_window">
+        <field name="name">Yêu cầu chờ duyệt</field>
+        <field name="res_model">dat_phong</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('trang_thai','=','cho_duyet')]</field>
+    </record>
+
+</odoo>

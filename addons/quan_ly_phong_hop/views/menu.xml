@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_phong_hop_root"
+              name="Quản lý phòng họp"
+              sequence="11"/>
+
+    <menuitem id="menu_dat_phong"
+              name="Lịch họp"
+              parent="menu_phong_hop_root"
+              action="action_dat_phong"
+              sequence="10"/>
+
+    <menuitem id="menu_phong_hop"
+              name="Phòng họp"
+              parent="menu_phong_hop_root"
+              action="action_phong_hop"
+              sequence="20"/>
+
+    <menuitem id="menu_cho_duyet"
+              name="Chờ phê duyệt"
+              parent="menu_phong_hop_root"
+              action="action_cho_duyet"
+              groups="base.group_system"
+              sequence="30"/>
+
+</odoo>

@@ -1,0 +1,218 @@
+.n10-chat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    background: #f9fafb;
+    color: #242424;
+
+    .n10-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        background: white;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .n10-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 17px;
+    }
+
+    .n10-logo,
+    .n10-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #714b67, #9875c1);
+        color: white;
+        border-radius: 12px;
+        flex-shrink: 0;
+    }
+
+    .n10-logo {
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+    }
+
+    .n10-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+    }
+
+    .n10-subtitle {
+        font-size: 12px;
+        color: #888;
+    }
+
+    .n10-clear {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 9px 16px;
+        cursor: pointer;
+
+        &:hover {
+            background: #f3edf2;
+        }
+    }
+
+    .n10-messages {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 30px 20px;
+        scroll-behavior: smooth;
+    }
+
+    .n10-welcome {
+        text-align: center;
+        margin-top: 12%;
+
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 17px;
+            color: #777;
+        }
+    }
+
+    .n10-welcome-icon {
+        font-size: 64px;
+        color: #714b67;
+        margin-bottom: 12px;
+    }
+
+    .n10-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        max-width: 900px;
+        margin: 0 auto 24px;
+    }
+
+    .n10-bubble {
+        padding: 14px 20px;
+        border-radius: 18px;
+        max-width: 80%;
+        line-height: 1.7;
+        font-size: 15px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .n10-user {
+        justify-content: flex-end;
+
+        .n10-bubble {
+            background: #714b67;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+    }
+
+    .n10-ai {
+        .n10-bubble {
+            background: white;
+            border: 1px solid #ececec;
+            border-top-left-radius: 5px;
+        }
+    }
+
+    .n10-footer {
+        padding: 16px 20px 20px;
+    }
+
+    .n10-input-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 900px;
+        margin: auto;
+        padding: 12px 16px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+        &:focus-within {
+            border-color: #9875c1;
+        }
+
+        textarea {
+            flex: 1;
+            border: none;
+            outline: none;
+            resize: none;
+            background: transparent;
+            font-size: 15px;
+            padding: 6px;
+        }
+    }
+
+    .n10-send {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 50%;
+        background: #714b67;
+        color: white;
+        cursor: pointer;
+
+        &:hover {
+            background: #583950;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+        }
+    }
+
+    .n10-hint {
+        text-align: center;
+        color: #999;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .n10-typing {
+        display: flex;
+        gap: 5px;
+        padding: 14px;
+
+        span {
+            width: 8px;
+            height: 8px;
+            background: #9875c1;
+            border-radius: 50%;
+            animation: n10-bounce 1.2s infinite;
+
+            &:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            &:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+        }
+    }
+}
+
+@keyframes n10-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-7px);
+    }
+}

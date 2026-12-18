@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="phong_a101" model="phong_hop">
+        <field name="ma_phong">A101</field>
+        <field name="ten_phong">Phòng họp A101</field>
+        <field name="vi_tri">Tầng 1 - Tòa A</field>
+        <field name="suc_chua">8</field>
+    </record>
+
+    <record id="phong_a201" model="phong_hop">
+        <field name="ma_phong">A201</field>
+        <field name="ten_phong">Phòng họp A201</field>
+        <field name="vi_tri">Tầng 2 - Tòa A</field>
+        <field name="suc_chua">15</field>
+    </record>
+
+    <record id="phong_a301" model="phong_hop">
+        <field name="ma_phong">A301</field>
+        <field name="ten_phong">Phòng hội nghị A301</field>
+        <field name="vi_tri">Tầng 3 - Tòa A</field>
+        <field name="suc_chua">30</field>
+    </record>
+
+    <record id="phong_b101" model="phong_hop">
+        <field name="ma_phong">B101</field>
+        <field name="ten_phong">Phòng họp B101</field>
+        <field name="vi_tri">Tầng 1 - Tòa B</field>
+        <field name="suc_chua">12</field>
+        <field name="trang_thai">bao_tri</field>
+    </record>
+
+</odoo>

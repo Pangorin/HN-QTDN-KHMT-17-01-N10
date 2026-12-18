@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_tai_san_user,tai_san_user,tai_san,base.group_user,r,
+access_tai_san_admin,tai_san_admin,tai_san,base.group_system,crud,
+access_loai_tai_san_user,loai_tai_san_user,loai_tai_san,base.group_user,r,
+access_loai_tai_san_admin,loai_tai_san_admin,loai_tai_san,base.group_system,crud,

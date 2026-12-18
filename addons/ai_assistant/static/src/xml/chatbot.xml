@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ai_assistant.Chatbot">
+
+        <div class="n10-chat">
+
+            <div class="n10-header">
+
+                <div class="n10-brand">
+                    <div class="n10-logo">✦</div>
+
+                    <div>
+                        <strong>AI Assistant</strong>
+                        <div class="n10-subtitle">
+                            Powered by Gemini
+                        </div>
+                    </div>
+                </div>
+
+                <button class="n10-clear"
+                        t-on-click="this.clearChat">
+                    Xóa màn hình
+                </button>
+
+            </div>
+
+            <div class="n10-messages"
+                 t-ref="this.chatBox">
+
+                <div class="n10-welcome"
+                     t-if="!this.state.messages.length">
+
+                    <div class="n10-welcome-icon">✦</div>
+
+                    <h2>Xin chào!</h2>
+
+                    <p>
+                        Tôi có thể giúp gì cho bạn hôm nay?
+                    </p>
+
+                </div>
+
+                <t t-foreach="this.state.messages"
+                   t-as="msg"
+                   t-key="msg.id">
+
+                    <div t-att-class="'n10-row n10-' + msg.role">
+
+                        <div class="n10-avatar"
+                             t-if="msg.role === 'ai'">
+                            ✦
+                        </div>
+
+                        <div class="n10-bubble">
+                            <t t-out="msg.text"/>
+                        </div>
+
+                    </div>
+
+                </t>
+
+                <div class="n10-row n10-ai"
+                     t-if="this.state.loading">
+
+                    <div class="n10-avatar">✦</div>
+
+                    <div class="n10-typing">
+                        <span/>
+                        <span/>
+                        <span/>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="n10-footer">
+
+                <div class="n10-input-container">
+
+                    <textarea
+                        t-ref="this.inputBox"
+                        t-model.proxy="this.state.input"
+                        t-on-keydown="this.onKeydown"
+                        placeholder="Nhập yêu cầu của bạn..."
+                        rows="2"
+                        maxlength="4000"/>
+
+                    <button class="n10-send"
+                            t-on-click="this.sendMessage"
+                            t-att-disabled="this.state.loading">
+
+                        <i class="fa fa-arrow-up"/>
+
+                    </button>
+
+                </div>
+
+                <div class="n10-hint">
+                    Enter để gửi · Shift + Enter để xuống dòng
+                </div>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</templates>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loai_tai_san_list" model="ir.ui.view">
+        <field name="name">loai.tai.san.list</field>
+        <field name="model">loai_tai_san</field>
+        <field name="arch" type="xml">
+            <list string="Loại tài sản">
+                <field name="ma_loai"/>
+                <field name="ten_loai"/>
+                <field name="so_luong"/>
+                <field name="mo_ta"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_loai_tai_san_form" model="ir.ui.view">
+        <field name="name">loai.tai.san.form</field>
+        <field name="model">loai_tai_san</field>
+        <field name="arch" type="xml">
+            <form string="Loại tài sản">
+                <sheet>
+                    <group>
+                        <field name="ma_loai"/>
+                        <field name="ten_loai"/>
+                        <field name="so_luong" readonly="1"/>
+                        <field name="mo_ta"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Danh sách tài sản">
+                            <field name="tai_san_ids">
+                                <list>
+                                    <field name="ma_tai_san"/>
+                                    <field name="ten_tai_san"/>
+                                    <field name="nhan_vien_id"/>
+                                    <field name="trang_thai"/>
+                                    <field name="nguyen_gia"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_loai_tai_san" model="ir.actions.act_window">
+        <field name="name">Loại tài sản</field>
+        <field name="res_model">loai_tai_san</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_phong_hop_list" model="ir.ui.view">
+        <field name="name">phong.hop.list</field>
+        <field name="model">phong_hop</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ma_phong"/>
+                <field name="ten_phong"/>
+                <field name="vi_tri"/>
+                <field name="suc_chua"/>
+                <field name="so_luot_dat"/>
+                <field name="trang_thai" widget="badge"
+                    decoration-success="trang_thai == 'hoat_dong'"
+                    decoration-warning="trang_thai == 'bao_tri'"
+                    decoration-danger="trang_thai == 'ngung_hoat_dong'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_phong_hop_form" model="ir.ui.view">
+        <field name="name">phong.hop.form</field>
+        <field name="model">phong_hop</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="hinh_anh"
+                           widget="image"
+                           class="oe_avatar"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ten_phong"
+                                   placeholder="Tên phòng họp..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Thông tin phòng">
+                            <field name="ma_phong"/>
+                            <field name="vi_tri"/>
+                            <field name="suc_chua"/>
+                        </group>
+
+                        <group string="Tình trạng">
+                            <field name="trang_thai"/>
+                            <field name="so_luot_dat"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Trang thiết bị">
+                            <field name="tai_san_ids">
+                                <list>
+                                    <field name="ma_tai_san"/>
+                                    <field name="ten_tai_san"/>
+                                    <field name="loai_tai_san_id"/>
+                                    <field name="trang_thai"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Lịch đặt phòng">
+                            <field name="lich_dat_ids" readonly="1">
+                                <list>
+                                    <field name="tieu_de"/>
+                                    <field name="nguoi_to_chuc_id"/>
+                                    <field name="thoi_gian_bat_dau"/>
+                                    <field name="thoi_gian_ket_thuc"/>
+                                    <field name="trang_thai"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Mô tả">
+                            <field name="mo_ta"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_phong_hop_kanban" model="ir.ui.view">
+        <field name="name">phong.hop.kanban</field>
+        <field name="model">phong_hop</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <field name="hinh_anh" widget="image"/>
+                        <div class="fw-bold fs-5">
+                            <field name="ten_phong"/>
+                        </div>
+                        <div>
+                            Vị trí: <field name="vi_tri"/>
+                        </div>
+                        <div>
+                            Sức chứa: <field name="suc_chua"/> người
+                        </div>
+                        <div>
+                            Lượt đặt: <field name="so_luot_dat"/>
+                        </div>
+                        <field name="trang_thai" widget="badge"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_phong_hop" model="ir.actions.act_window">
+        <field name="name">Danh sách phòng họp</field>
+        <field name="res_model">phong_hop</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+</odoo>

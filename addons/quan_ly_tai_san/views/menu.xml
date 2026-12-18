@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_quan_ly_tai_san_root"
+              name="Quản lý tài sản"
+              sequence="10"/>
+
+    <menuitem id="menu_tai_san"
+              name="Tài sản"
+              parent="menu_quan_ly_tai_san_root"
+              action="action_tai_san"
+              sequence="10"/>
+
+    <menuitem id="menu_loai_tai_san"
+              name="Loại tài sản"
+              parent="menu_quan_ly_tai_san_root"
+              action="action_loai_tai_san"
+              sequence="20"/>
+</odoo>

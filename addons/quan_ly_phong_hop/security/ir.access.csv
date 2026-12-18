@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_phong_hop_user,phong_hop_user,phong_hop,base.group_user,r,
+access_phong_hop_admin,phong_hop_admin,phong_hop,base.group_system,crud,
+access_dat_phong_user,dat_phong_user,dat_phong,base.group_user,r,
+access_dat_phong_admin,dat_phong_admin,dat_phong,base.group_system,crud,
